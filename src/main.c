@@ -9,9 +9,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "fire.h"
+#include "effects/fire.h"
+#include "effects/thunder.h"
 #include "framebuffer.h"
-#include "thunder.h"
 
 typedef enum {
     EFFECT_FIRE,
