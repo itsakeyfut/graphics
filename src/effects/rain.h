@@ -1,5 +1,5 @@
-#ifndef RAIN_H
-#define RAIN_H
+#ifndef EFFECT_RAIN_H
+#define EFFECT_RAIN_H
 
 void rain_init(void);
 void rain_update(void);

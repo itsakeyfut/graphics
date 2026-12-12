@@ -1,5 +1,5 @@
-#ifndef THUNDER_H
-#define THUNDER_H
+#ifndef EFFECT_THUNDER_H
+#define EFFECT_THUNDER_H
 
 void thunder_init(void);
 void thunder_update(void);
