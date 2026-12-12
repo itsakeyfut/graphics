@@ -12,6 +12,23 @@
 #include "fire.h"
 #include "framebuffer.h"
 
+typedef enum {
+    EFFECT_FIRE,
+    EFFECT_THUNDER,
+} EffectMode;
+
+static void render_frame(EffectMode mode) {
+    switch (mode) {
+        case EFFECT_FIRE:
+            fire_update();
+            fire_draw();
+            break;
+        case EFFECT_THUNDER:
+            // TODO
+            break;
+    }
+}
+
 int main(void) {
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -53,6 +70,7 @@ int main(void) {
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
     _Bool is_running = true;
+    EffectMode mode = EFFECT_FIRE;
 
     fire_init();
 
@@ -66,8 +84,7 @@ int main(void) {
             }
         }
 
-        fire_update();
-        fire_draw();
+        render_frame(mode);
 
         /* Copy the contents of the framebuffer to the texture */
         SDL_UpdateTexture(texture, nullptr, framebuffer, WIDTH * sizeof(uint32_t));
