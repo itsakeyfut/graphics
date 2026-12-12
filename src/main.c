@@ -120,7 +120,7 @@ int main(void) {
 
         double elapsed = (double)(end - start) / (double)SDL_GetPerformanceFrequency();
         if (elapsed < target_frame) {
-            SDL_Delay((target_frame - elapsed) * 1000.0);
+            SDL_Delay((Uint32)((target_frame - elapsed) * 1000.0));
         }
     }
 
