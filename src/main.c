@@ -11,6 +11,7 @@
 #define HEIGHT 200
 
 uint32_t framebuffer[WIDTH * HEIGHT];
+uint32_t grayishColor = 0x2A2A2A;
 
 void put_pixel(int x, int y, uint32_t color) {
     if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
@@ -18,11 +19,19 @@ void put_pixel(int x, int y, uint32_t color) {
     framebuffer[WIDTH * y + x] = color;
 }
 
+void clear_framebuffer() {
+    for (int i = 0; i < WIDTH * HEIGHT; i++) {
+        framebuffer[i] = grayishColor;
+    }
+}
+
 int main(void) {
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Texture *texture;
     SDL_Event event;
+
+    const double target_frame = 1.0 / 60.0; // 0.016
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         fprintf(stderr, "SDL_Init failed: %s \n", SDL_GetError());
@@ -57,8 +66,11 @@ int main(void) {
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
     _Bool is_running = true;
+    uint32_t frame = 0;
 
     while (is_running) {
+        uint64_t start = SDL_GetPerformanceCounter();
+
         /* Poll the events */
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
@@ -66,7 +78,11 @@ int main(void) {
             }
         }
 
-        put_pixel(WIDTH / 2, HEIGHT / 2, 0x00FF00);
+        clear_framebuffer();
+
+        int x = frame % 320;
+        int y = HEIGHT / 2;
+        put_pixel(x, y, 0x00FF00);
 
         /* Copy the contents of the framebuffer to the texture */
         SDL_UpdateTexture(texture, nullptr, framebuffer, WIDTH * sizeof(uint32_t));
@@ -75,6 +91,15 @@ int main(void) {
         SDL_RenderClear(renderer);
         SDL_RenderTexture(renderer, texture, nullptr, nullptr);
         SDL_RenderPresent(renderer);
+
+        uint64_t end = SDL_GetPerformanceCounter();
+
+        double elapsed = (double)(end - start) / (double)SDL_GetPerformanceFrequency();
+        if (elapsed < target_frame) {
+            SDL_Delay((target_frame - elapsed) * 1000.0);
+        }
+
+        frame++;
     }
 
     SDL_DestroyTexture(texture);
