@@ -27,7 +27,7 @@ uint32_t framebuffer[WIDTH * HEIGHT];
 uint32_t grayishColor = 0x2A2A2A;
 
 void put_pixel(uint32_t x, uint32_t y, uint32_t color) {
-    if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
+    if (x >= WIDTH || y >= HEIGHT)
         return;
     framebuffer[WIDTH * y + x] = color;
 }
