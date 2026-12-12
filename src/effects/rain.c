@@ -34,12 +34,11 @@ static const uint32_t sky_color = 0x10141C;
 static const uint32_t ground_color = 0x1A1F26;
 static const uint32_t splash_color = 0x8898AC;
 
-static float randf(void) {
-    return (float)rand() / (float)RAND_MAX;
-}
+static float randf(void) { return (float)rand() / (float)RAND_MAX; }
 
 static void plot(int x, int y, uint32_t color) {
-    if (x < 0 || y < 0) return;
+    if (x < 0 || y < 0)
+        return;
     put_pixel((uint32_t)x, (uint32_t)y, color);
 }
 
@@ -54,7 +53,8 @@ static void spawn_splash(float x, float y) {
     int n = 2 + rand() % 3;
     for (int i = 0; i < SPLASH_MAX && n > 0; i++) {
         Splash *s = &splashes[i];
-        if (s->life > 0) continue;
+        if (s->life > 0)
+            continue;
         s->x = x;
         s->y = y;
         s->vx = (randf() - 0.5f) * 1.5f;
@@ -80,19 +80,22 @@ void rain_update(void) {
         d->x += d->speed * WIND;
 
         if (d->y >= GROUND_Y) {
-            if (d->layer > 0) spawn_splash(d->x, GROUND_Y);
+            if (d->layer > 0)
+                spawn_splash(d->x, GROUND_Y);
             reset_drop(d, false);
-        } 
+        }
     }
 
     for (int i = 0; i < SPLASH_MAX; i++) {
         Splash *s = &splashes[i];
-        if (s->life <= 0) continue;
+        if (s->life <= 0)
+            continue;
         s->x += s->vx;
         s->y += s->vy;
         s->vy += GRAVITY;
         s->life--;
-        if (s->y > GROUND_Y) s->life = 0;
+        if (s->y > GROUND_Y)
+            s->life = 0;
     }
 }
 
@@ -116,6 +119,7 @@ void rain_draw(void) {
 
     for (int i = 0; i < SPLASH_MAX; i++) {
         const Splash *s = &splashes[i];
-        if (s->life > 0) plot((int)s->x, (int)s->y, splash_color);
+        if (s->life > 0)
+            plot((int)s->x, (int)s->y, splash_color);
     }
 }

@@ -11,28 +11,33 @@
 #include <string.h>
 
 #include "effects/fire.h"
-#include "effects/thunder.h"
 #include "effects/rain.h"
+#include "effects/thunder.h"
+#include "effects/vhs.h"
 #include "framebuffer.h"
 
 typedef enum {
     EFFECT_FIRE,
     EFFECT_THUNDER,
     EFFECT_RAIN,
+    EFFECT_VHS,
 } EffectMode;
 
-static void init_effect(EffectMode mode) {
+static bool init_effect(EffectMode mode) {
     switch (mode) {
-        case EFFECT_FIRE:
-            fire_init();
-            break;
-        case EFFECT_THUNDER:
-            thunder_init();
-            break;
-        case EFFECT_RAIN:
-            rain_init();
-            break;
+    case EFFECT_FIRE:
+        fire_init();
+        return true;
+    case EFFECT_THUNDER:
+        thunder_init();
+        return true;
+    case EFFECT_RAIN:
+        rain_init();
+        return true;
+    case EFFECT_VHS:
+        return vhs_init("assets/hokkaido.png");
     }
+    return false;
 }
 
 static void render_frame(EffectMode mode) {
@@ -49,6 +54,10 @@ static void render_frame(EffectMode mode) {
         rain_update();
         rain_draw();
         break;
+    case EFFECT_VHS:
+        vhs_update();
+        vhs_draw();
+        break;
     }
 }
 
@@ -61,6 +70,7 @@ static const EffectEntry effects[] = {
     {"fire", EFFECT_FIRE},
     {"thunder", EFFECT_THUNDER},
     {"rain", EFFECT_RAIN},
+    {"vhs", EFFECT_VHS},
 };
 #define EFFECT_COUNT (sizeof(effects) / sizeof(effects[0]))
 
@@ -130,7 +140,13 @@ int main(int argc, char *argv[]) {
 
     _Bool is_running = true;
 
-    init_effect(mode);
+    if (!init_effect(mode)) {
+        SDL_DestroyTexture(texture);
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        return EXIT_FAILURE;
+    }
 
     while (is_running) {
         uint64_t start = SDL_GetPerformanceCounter();
