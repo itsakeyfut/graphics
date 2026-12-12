@@ -1,8 +1,6 @@
 #include <stdio.h>
 
-#include "calc.h"
-
 int main(void) {
-    printf("1 + 2 = %d\n", add(1, 2));
+    printf("Hello, world!");
     return 0;
 }
