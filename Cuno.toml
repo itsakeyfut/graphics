@@ -5,3 +5,6 @@ c-std = "c23"
 
 [toolchain]
 compiler = "clang"
+
+[dependencies]
+sdl3 = "3.4.22"
