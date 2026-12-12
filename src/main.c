@@ -32,12 +32,6 @@ void put_pixel(uint32_t x, uint32_t y, uint32_t color) {
     framebuffer[WIDTH * y + x] = color;
 }
 
-void clear_framebuffer() {
-    for (int i = 0; i < WIDTH * HEIGHT; i++) {
-        framebuffer[i] = grayishColor;
-    }
-}
-
 int main(void) {
     SDL_Window *window;
     SDL_Renderer *renderer;
@@ -80,10 +74,6 @@ int main(void) {
 
     _Bool is_running = true;
 
-    for (int i = 0; i < FIRE_W * FIRE_H; i++) {
-        fire_pixels[i] = 0;
-    }
-
     for (int i = 0; i < FIRE_W; i++) {
         fire_pixels[(FIRE_H - 1) * FIRE_W + i] = FIRE_PALETTE_SIZE - 1;
     }
@@ -97,8 +87,6 @@ int main(void) {
                 is_running = false;
             }
         }
-
-        clear_framebuffer();
 
         for (uint32_t x = 0; x < FIRE_W; x++) {
             for (uint32_t y = 1; y < FIRE_H; y++) {
