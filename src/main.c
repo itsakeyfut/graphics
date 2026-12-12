@@ -6,6 +6,7 @@
 #include <SDL3/SDL_render.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 #define WIDTH 320
 #define HEIGHT 200
@@ -24,7 +25,6 @@ const uint32_t fire_palette[] = {
 #define FIRE_PALETTE_SIZE (sizeof(fire_palette) / sizeof(fire_palette[0]))
 
 uint32_t framebuffer[WIDTH * HEIGHT];
-uint32_t grayishColor = 0x2A2A2A;
 
 void put_pixel(uint32_t x, uint32_t y, uint32_t color) {
     if (x >= WIDTH || y >= HEIGHT)
@@ -64,8 +64,8 @@ int main(void) {
                                 WIDTH, HEIGHT);
     if (texture == nullptr) {
         fprintf(stderr, "SDL_CreateTexture failed: %s \n", SDL_GetError());
-        SDL_DestroyWindow(window);
         SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
         SDL_Quit();
         return EXIT_FAILURE;
     }
@@ -75,7 +75,7 @@ int main(void) {
     _Bool is_running = true;
 
     for (int i = 0; i < FIRE_W; i++) {
-        fire_pixels[(FIRE_H - 1) * FIRE_W + i] = FIRE_PALETTE_SIZE - 1;
+        fire_pixels[(FIRE_H - 1) * FIRE_W + i] = (uint8_t)(FIRE_PALETTE_SIZE - 1);
     }
 
     while (is_running) {
@@ -97,7 +97,7 @@ int main(void) {
 
                 uint8_t v = fire_pixels[y * FIRE_W + x];
                 uint8_t decay = r & 1;
-                fire_pixels[(y - 1) * FIRE_W + dst_x] = (v > decay) ? (v - decay) : 0;
+                fire_pixels[(y - 1) * FIRE_W + dst_x] = (v > decay) ? ((uint8_t)(v - decay)) : 0;
             }
         }
 
