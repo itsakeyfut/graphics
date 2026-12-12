@@ -13,7 +13,7 @@
 uint32_t framebuffer[WIDTH * HEIGHT];
 
 void put_pixel(int x, int y, uint32_t color) {
-    framebuffer[WIDTH * x + y] = color;
+    framebuffer[WIDTH * y + x] = color;
 }
 
 int main(void) {
