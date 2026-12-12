@@ -12,11 +12,13 @@
 
 #include "effects/fire.h"
 #include "effects/thunder.h"
+#include "effects/rain.h"
 #include "framebuffer.h"
 
 typedef enum {
     EFFECT_FIRE,
     EFFECT_THUNDER,
+    EFFECT_RAIN,
 } EffectMode;
 
 static void render_frame(EffectMode mode) {
@@ -29,6 +31,10 @@ static void render_frame(EffectMode mode) {
         thunder_update();
         thunder_draw();
         break;
+    case EFFECT_RAIN:
+        rain_update();
+        rain_draw();
+        break;
     }
 }
 
@@ -40,6 +46,7 @@ typedef struct {
 static const EffectEntry effects[] = {
     {"fire", EFFECT_FIRE},
     {"thunder", EFFECT_THUNDER},
+    {"rain", EFFECT_RAIN},
 };
 #define EFFECT_COUNT (sizeof(effects) / sizeof(effects[0]))
 
@@ -111,6 +118,7 @@ int main(int argc, char *argv[]) {
 
     fire_init();
     thunder_init();
+    rain_init();
 
     while (is_running) {
         uint64_t start = SDL_GetPerformanceCounter();

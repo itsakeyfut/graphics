@@ -17,3 +17,11 @@ cuno run -- thunder
 ```
 
 ![Thunder](./screenshots/thunder.png)
+
+### Rain
+
+```sh
+cuno run -- rain
+```
+
+![Rain](./screenshots/rain.png)
