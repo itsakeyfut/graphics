@@ -25,3 +25,11 @@ cuno run -- rain
 ```
 
 ![Rain](./screenshots/rain.png)
+
+### VHS
+
+```sh
+cuno run -- vhs
+```
+
+![VHS](./screenshots/vhs.png)
