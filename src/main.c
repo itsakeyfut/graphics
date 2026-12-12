@@ -11,6 +11,7 @@
 
 #include "fire.h"
 #include "framebuffer.h"
+#include "thunder.h"
 
 typedef enum {
     EFFECT_FIRE,
@@ -19,13 +20,14 @@ typedef enum {
 
 static void render_frame(EffectMode mode) {
     switch (mode) {
-        case EFFECT_FIRE:
-            fire_update();
-            fire_draw();
-            break;
-        case EFFECT_THUNDER:
-            // TODO
-            break;
+    case EFFECT_FIRE:
+        fire_update();
+        fire_draw();
+        break;
+    case EFFECT_THUNDER:
+        thunder_update();
+        thunder_draw();
+        break;
     }
 }
 
@@ -70,9 +72,10 @@ int main(void) {
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
     _Bool is_running = true;
-    EffectMode mode = EFFECT_FIRE;
+    EffectMode mode = EFFECT_THUNDER;
 
     fire_init();
+    thunder_init();
 
     while (is_running) {
         uint64_t start = SDL_GetPerformanceCounter();
