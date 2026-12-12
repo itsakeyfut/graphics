@@ -19,10 +19,12 @@ int main(void) {
     SDL_Event event;
 
     SDL_Init(SDL_INIT_VIDEO);
-    window = SDL_CreateWindow("SDL Framebuffer", WIDTH, HEIGHT, 0);
+    window = SDL_CreateWindow("SDL Framebuffer", WIDTH * 4, HEIGHT * 4, 0);
     renderer = SDL_CreateRenderer(window, nullptr);
     texture = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_XRGB8888, SDL_TEXTUREACCESS_STREAMING,
                                 WIDTH, HEIGHT);
+
+    SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
     _Bool is_running = true;
 
@@ -33,6 +35,11 @@ int main(void) {
                 is_running = false;
             }
         }
+
+        framebuffer[16500] = 0xFF0000;
+
+        /* Copy the contents of the framebuffer to the texture */
+        SDL_UpdateTexture(texture, nullptr, framebuffer, WIDTH * sizeof(uint32_t));
 
         /* Display the window and the renderer */
         SDL_RenderClear(renderer);
