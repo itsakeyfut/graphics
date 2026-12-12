@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "effects/fire.h"
 #include "effects/thunder.h"
@@ -31,11 +32,46 @@ static void render_frame(EffectMode mode) {
     }
 }
 
-int main(void) {
+typedef struct {
+    const char *name;
+    EffectMode mode;
+} EffectEntry;
+
+static const EffectEntry effects[] = {
+    {"fire", EFFECT_FIRE},
+    {"thunder", EFFECT_THUNDER},
+};
+#define EFFECT_COUNT (sizeof(effects) / sizeof(effects[0]))
+
+static bool parse_mode(const char *name, EffectMode *out) {
+    for (size_t i = 0; i < EFFECT_COUNT; i++) {
+        if (strcmp(name, effects[i].name) == 0) {
+            *out = effects[i].mode;
+            return true;
+        }
+    }
+    return false;
+}
+
+static void print_usage(const char *prog) {
+    fprintf(stderr, "Usage: %s [mode]\n modes:", prog);
+    for (size_t i = 0; i < EFFECT_COUNT; i++) {
+        fprintf(stderr, " %s", effects[i].name);
+    }
+    fprintf(stderr, "\n");
+}
+
+int main(int argc, char *argv[]) {
     SDL_Window *window;
     SDL_Renderer *renderer;
     SDL_Texture *texture;
     SDL_Event event;
+
+    EffectMode mode = EFFECT_FIRE;
+    if (argc > 2 || (argc == 2 && !parse_mode(argv[1], &mode))) {
+        print_usage(argv[0]);
+        return EXIT_FAILURE;
+    }
 
     const double target_frame = 1.0 / 60.0; // 0.016
 
@@ -72,7 +108,6 @@ int main(void) {
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
     _Bool is_running = true;
-    EffectMode mode = EFFECT_THUNDER;
 
     fire_init();
     thunder_init();
