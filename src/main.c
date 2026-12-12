@@ -21,6 +21,20 @@ typedef enum {
     EFFECT_RAIN,
 } EffectMode;
 
+static void init_effect(EffectMode mode) {
+    switch (mode) {
+        case EFFECT_FIRE:
+            fire_init();
+            break;
+        case EFFECT_THUNDER:
+            thunder_init();
+            break;
+        case EFFECT_RAIN:
+            rain_init();
+            break;
+    }
+}
+
 static void render_frame(EffectMode mode) {
     switch (mode) {
     case EFFECT_FIRE:
@@ -116,9 +130,7 @@ int main(int argc, char *argv[]) {
 
     _Bool is_running = true;
 
-    fire_init();
-    thunder_init();
-    rain_init();
+    init_effect(mode);
 
     while (is_running) {
         uint64_t start = SDL_GetPerformanceCounter();
