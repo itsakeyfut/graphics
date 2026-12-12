@@ -102,18 +102,14 @@ int main(void) {
 
         for (uint32_t x = 0; x < FIRE_W; x++) {
             for (uint32_t y = 1; y < FIRE_H; y++) {
-                uint32_t src = FIRE_W * y + x;
-                uint32_t rand_idx = rand() % 4;
-                int32_t dst = (int32_t)src - FIRE_W;
-                int32_t dst_x = (int32_t)(src % FIRE_W) - (int32_t)rand_idx + 1;
-                if (dst < 0 || dst_x < 0 || dst_x >= FIRE_W) {
+                uint32_t r = rand() % 4;
+                int32_t dst_x = (int32_t)x - (int32_t)r + 1;
+                if (dst_x < 0 || dst_x >= FIRE_W)
                     continue;
-                } else {
-                    dst = dst - (int32_t)(src % FIRE_W) + dst_x;
-                    uint8_t src_val = fire_pixels[src];
-                    uint8_t decay = rand_idx & 1;
-                    fire_pixels[dst] = (src_val > decay) ? (src_val - decay) : 0;
-                }
+
+                uint8_t v = fire_pixels[y * FIRE_W + x];
+                uint8_t decay = r & 1;
+                fire_pixels[(y - 1) * FIRE_W + dst_x] = (v > decay) ? (v - decay) : 0;
             }
         }
 
