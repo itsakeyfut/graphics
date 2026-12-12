@@ -13,7 +13,8 @@
 uint32_t framebuffer[WIDTH * HEIGHT];
 
 void put_pixel(int x, int y, uint32_t color) {
-    if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT) return;
+    if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
+        return;
     framebuffer[WIDTH * y + x] = color;
 }
 
@@ -65,7 +66,7 @@ int main(void) {
             }
         }
 
-        put_pixel(WIDTH/2, HEIGHT/2, 0x00FF00);
+        put_pixel(WIDTH / 2, HEIGHT / 2, 0x00FF00);
 
         /* Copy the contents of the framebuffer to the texture */
         SDL_UpdateTexture(texture, nullptr, framebuffer, WIDTH * sizeof(uint32_t));
